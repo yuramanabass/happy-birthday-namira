@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Namira!</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .cursive { font-family: 'Dancing Script', cursive; }
+
+        /* Initial Interface Styling */
+        #interface-1 {
+            background: linear-gradient(to bottom, #4c0519, #000000);
+            min-height: 100vh;
+            width: 100%;
+            display: flex; /* Active by default */
+            z-index: 10;
+        }
+
+        /* HIDDEN BY DEFAULT - Strict display none */
+        #interface-2 {
+            display: none !important; 
+            min-height: 100vh;
+            width: 100%;
+            background: linear-gradient(135deg, #1e1b4b, #581c87, #831843);
+        }
+
+        .photo-frame {
+            max-width: 350px;
+            width: 90%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border-radius: 1.5rem;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 50px rgba(236, 72, 153, 0.5);
+            transition: transform 0.5s ease;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .gift-btn {
+            background: white;
+            color: #db2777;
+            padding: 1.2rem 3rem;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            border: none;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .gift-btn:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(236, 72, 153, 0.4);
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="interface-1" class="align-items-center justify-content-center">
+        <div class="container text-center animate__animated animate__fadeIn">
+            <p class="text-uppercase mb-2" style="letter-spacing: 5px; color: #f472b6;">Hey there...</p>
+            <h1 class="display-1 fw-bold cursive mb-5">The Real Namira</h1>
+            
+            <div class="position-relative d-inline-block mb-5">
+                <img id="slideshow" src="pic 1.jpg" alt="Namira" class="photo-frame">
+                <div class="position-absolute bottom-0 end-0 bg-pink-600 p-3 rounded-circle floating shadow-lg" style="background: #db2777; font-size: 1.5rem; transform: translate(30%, 30%);">
+                    ✨
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button onclick="revealBirthday()" class="gift-btn animate__animated animate__pulse animate__infinite">
+                    Open Your Gift 🎁
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="interface-2" class="align-items-center justify-content-center p-3">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="glass-card p-5 text-center animate__animated animate__zoomIn">
+                        <div class="display-2 mb-4">🎂</div>
+                        <h2 class="display-3 fw-bold cursive mb-4" style="color: #fbcfe8;">Happy Birthday, Namira!</h2>
+                        
+                        <p class="fs-4 fw-light mb-5 text-light opacity-90">
+                            To the one and only <strong>Namira Issack</strong>. <br class="d-none d-md-block">
+                            May your year be as stunning as these photos and as bright as your smile. 
+                            You are a true gem!
+                        </p>
+
+                        <div class="d-flex justify-content-center gap-4 mb-5 fs-1">
+                            <span class="floating" style="animation-delay: 0s">🎈</span>
+                            <span class="floating" style="animation-delay: 0.5s">🍰</span>
+                            <span class="floating" style="animation-delay: 1s">🎉</span>
+                            <span class="floating" style="animation-delay: 1.5s">💖</span>
+                        </div>
+
+                        <button onclick="location.reload()" class="btn btn-link text-white opacity-50 text-decoration-none">
+                            ← See Photos Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const images = ["pic 1.jpg", "pic 2.jpg", "pic 3.jpg", "pic 4.jpg", "pic 5.jpg", "pic 6.jpg"];
+        let currentIdx = 0;
+        const slideImg = document.getElementById('slideshow');
+
+        // Random Slideshow with error handling
+        setInterval(() => {
+            currentIdx = (currentIdx + 1) % images.length;
+            slideImg.classList.add('animate__animated', 'animate__fadeOut');
+            
+            setTimeout(() => {
+                slideImg.src = images[currentIdx];
+                slideImg.classList.remove('animate__fadeOut');
+                slideImg.classList.add('animate__fadeIn');
+            }, 500);
+        }, 3500);
+
+        function revealBirthday() {
+            const i1 = document.getElementById('interface-1');
+            const i2 = document.getElementById('interface-2');
+
+            // 1. Start the exit animation for screen 1
+            i1.classList.add('animate__animated', 'animate__fadeOutDown');
+            
+            // 2. After animation finishes, swap screens
+            setTimeout(() => {
+                i1.style.setProperty('display', 'none', 'important');
+                
+                // 3. Show screen 2 with flex layout
+                i2.style.setProperty('display', 'flex', 'important');
+                
+                // 4. Fire the celebration!
+                fireConfetti();
+            }, 800);
+        }
+
+        function fireConfetti() {
+            const end = Date.now() + (10 * 1000);
+            const colors = ['#db2777', '#ffffff', '#fbcfe8'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
